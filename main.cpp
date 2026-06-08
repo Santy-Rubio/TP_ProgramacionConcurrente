@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <thread>
@@ -9,45 +10,305 @@
 #include "VRAMPool.h"
 #include "Logger.h"
 
+
 using namespace std;
 
+
 int main()
+
 {
+
     MessageQueue cola;
+
     VRAMPool vram;
+
     Logger logger;
 
-    // Configuraci髇 inicial de prueba (10 tareas cada uno)
-    // Para Escenarios del TP: pod閟 subir este n鷐ero o meter m醩 objetos Productor/Consumidor
+
+    /*
+
+    ============================================================
+
+    CONFIGURACI脫N A
+
+    1 PRODUCTOR - 2 CONSUMIDORES
+
+    Escenario: Baja recepci贸n / Alta disponibilidad
+
+    ============================================================
+
+    */
+
+
     Productor productor1(1, cola, logger, 10);
-    Productor productor2(2, cola, logger, 10);
+
 
     Consumidor consumidor1(1, cola, vram, logger);
+
     Consumidor consumidor2(2, cola, vram, logger);
+
+
+
+    /*
+
+    ============================================================
+
+    CONFIGURACI脫N B
+
+    3 PRODUCTORES - 1 CONSUMIDOR
+
+    Escenario: Congesti贸n / Cuello de botella
+
+
+    Descomentar este bloque y comentar la Configuraci贸n A
+
+    para ejecutar este escenario.
+
+    ============================================================
+
+
+    Productor productor1(1, cola, logger, 10);
+
+    Productor productor2(2, cola, logger, 10);
+
+    Productor productor3(3, cola, logger, 10);
+
+
+    Consumidor consumidor1(1, cola, vram, logger);
+
+    */
+
+
+
+    /*
+
+    ============================================================
+
+    CONFIGURACI脫N C
+
+    3 PRODUCTORES - 3 CONSUMIDORES
+
+    Escenario: Alta concurrencia sim茅trica
+
+
+    Descomentar este bloque y comentar la Configuraci贸n A
+
+    para ejecutar este escenario.
+
+    ============================================================
+
+
+    Productor productor1(1, cola, logger, 10);
+
+    Productor productor2(2, cola, logger, 10);
+
+    Productor productor3(3, cola, logger, 10);
+
+
+    Consumidor consumidor1(1, cola, vram, logger);
+
+    Consumidor consumidor2(2, cola, vram, logger);
+
+    Consumidor consumidor3(3, cola, vram, logger);
+
+    */
+
 
     cout << "Iniciando simulacion..." << endl;
 
+
+    /*
+
+    ============================================================
+
+    INICIO DE HILOS - CONFIGURACI脫N A
+
+    ============================================================
+
+    */
+
+
     productor1.iniciar();
-    productor2.iniciar();
+
 
     consumidor1.iniciar();
+
     consumidor2.iniciar();
 
+
+
+    /*
+
+    ============================================================
+
+    INICIO DE HILOS - CONFIGURACI脫N B
+
+
+    productor1.iniciar();
+
+    productor2.iniciar();
+
+    productor3.iniciar();
+
+
+    consumidor1.iniciar();
+
+    ============================================================
+
+    */
+
+
+
+    /*
+
+    ============================================================
+
+    INICIO DE HILOS - CONFIGURACI脫N C
+
+
+    productor1.iniciar();
+
+    productor2.iniciar();
+
+    productor3.iniciar();
+
+
+    consumidor1.iniciar();
+
+    consumidor2.iniciar();
+
+    consumidor3.iniciar();
+
+    ============================================================
+
+    */
+
+
+
+    /*
+
+    ============================================================
+
+    ESPERA PRODUCTORES - CONFIGURACI脫N A
+
+    ============================================================
+
+    */
+
+
     productor1.esperar();
+
+
+
+    /*
+
+    ============================================================
+
+    ESPERA PRODUCTORES - CONFIGURACI脫N B
+
+
+    productor1.esperar();
+
     productor2.esperar();
+
+    productor3.esperar();
+
+    ============================================================
+
+    */
+
+
+
+    /*
+
+    ============================================================
+
+    ESPERA PRODUCTORES - CONFIGURACI脫N C
+
+
+    productor1.esperar();
+
+    productor2.esperar();
+
+    productor3.esperar();
+
+    ============================================================
+
+    */
+
+
 
     cout << "Todos los productores finalizaron de generar Jobs." << endl;
 
+
     cola.finalizar();
 
-    consumidor1.detener();
-    consumidor2.detener();
+
+
+    /*
+
+    ============================================================
+
+    ESPERA CONSUMIDORES - CONFIGURACI脫N A
+
+    ============================================================
+
+    */
+
 
     consumidor1.esperar();
+
     consumidor2.esperar();
 
+
+
+    /*
+
+    ============================================================
+
+    ESPERA CONSUMIDORES - CONFIGURACI脫N B
+
+
+    consumidor1.esperar();
+
+    ============================================================
+
+    */
+
+
+
+    /*
+
+    ============================================================
+
+    ESPERA CONSUMIDORES - CONFIGURACI脫N C
+
+
+    consumidor1.esperar();
+
+    consumidor2.esperar();
+
+    consumidor3.esperar();
+
+    ============================================================
+
+    */
+
+
+
     cout << "Simulacion finalizada de forma limpia." << endl;
-    cout << "Total de tareas procesadas con exito: " << cola.obtenerTotalFinalizados() << endl;
+
+    cout << "Total de tareas procesadas con exito: "
+
+         << cola.obtenerTotalFinalizados()
+
+         << endl;
+
 
     return 0;
+
 }
+
+
+
+
